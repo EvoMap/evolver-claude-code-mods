@@ -349,7 +349,7 @@ test('a verified turn becomes the candidate, distilled by the session model at t
   assert.equal(body.persist, true);
   assert.equal(body.publish, false);
   assert.deepEqual(body.strategy, ['Reproduce.', 'Pin the retry count.']);
-  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0 }] });
+  assert.deepEqual(body.execution, { trace: [{ command: 'npm test', exit: 0, source: 'observed' }] });
   assert.deepEqual(body.distill_usage, { input_tokens: 900, output_tokens: 120 });
   assert.equal(f.completions[0].model, 'claude-test-model');
   assert.match(f.completions[0].prompt, /## Task\nadd a retry to the uploader please/);
